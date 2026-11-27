@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoSort · Waste Classifier</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span aria-hidden="true">♻️</span> EcoSort</div>
+    <nav>
+      <a href="#classify">Classify</a>
+      <a href="#history">History</a>
+      <a href="#insights">Insights</a>
+      <a href="#guide">Guide</a>
+    </nav>
+    <button id="theme" class="btn ghost" aria-label="Toggle dark mode">🌓</button>
+  </header>
+
+  <main>
+    <section id="view-classify" class="view">
+      <h1>What bin does it go in?</h1>
+      <p class="muted">Drop one or more photos, paste an image, or use your camera. Everything runs on this computer.</p>
+      <label id="drop" class="card drop">
+        <input id="files" type="file" accept="image/*" multiple>
+        <span class="drop-icon" aria-hidden="true">📸</span>
+        <strong>Drag images here or click to browse</strong>
+        <span class="muted">Ctrl+V pastes from the clipboard · up to 10 MB each</span>
+      </label>
+      <div class="row">
+        <button id="camera-start" class="btn">🎥 Use camera</button>
+        <button id="camera-shot" class="btn primary" hidden>Capture</button>
+        <button id="camera-stop" class="btn" hidden>Close camera</button>
+      </div>
+      <video id="video" class="card" autoplay playsinline muted hidden></video>
+      <div id="results" class="results" aria-live="polite"></div>
+    </section>
+
+    <section id="view-history" class="view" hidden>
+      <h1>History</h1>
+      <div class="row">
+        <input id="history-search" type="search" placeholder="Search file name" aria-label="Search file name">
+        <select id="history-filter" aria-label="Filter by category"></select>
+        <span class="spacer"></span>
+        <a class="btn" href="/api/export.csv">⬇ Export CSV</a>
+        <button id="clear" class="btn danger">Clear all</button>
+      </div>
+      <div id="history-list" class="grid"></div>
+    </section>
+
+    <section id="view-insights" class="view" hidden>
+      <h1>Insights</h1>
+      <div id="tiles" class="tiles"></div>
+      <div class="card">
+        <h2>Items by category</h2>
+        <p class="muted">Your corrections replace the model's answer here.</p>
+        <div id="chart" class="chart"></div>
+      </div>
+    </section>
+
+    <section id="view-guide" class="view" hidden>
+      <h1>Disposal guide</h1>
+      <input id="guide-search" type="search" placeholder="Search an item, e.g. batteries" aria-label="Search the guide">
+      <div id="guide-list" class="grid"></div>
+      <p class="muted">Collection rules and bin colours differ between councils. Check your local rules.</p>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
